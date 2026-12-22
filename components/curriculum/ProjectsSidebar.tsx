@@ -4,12 +4,12 @@ import { useLanguage } from "@/components/LanguageProvider";
 import { dictionary } from "@/lib/i18n/dictionary";
 
 // Los links van por índice: siguen el mismo orden que projects.items del
-// diccionario (Cloud Resume Challenge, Tute, JobFit).
+// diccionario (Tute, JobFit, Cloud Resume Challenge).
 const PROJECT_LINKS = [
-  "https://github.com/TutteOviedo/portfolio-matias-oviedo",
   // Tute vive en el repo del portfolio (widget y código de la Lambda).
-  "https://github.com/TutteOviedo/portfolio-matias-oviedo",
+  "https://github.com/TutteOviedo/portfolio-matias-oviedo/tree/main/aws/lambda/tute-handler",
   "https://github.com/TutteOviedo/job-fit",
+  "https://github.com/TutteOviedo/portfolio-matias-oviedo",
 ];
 
 export default function ProjectsSidebar() {

@@ -19,30 +19,25 @@ export default function Projects() {
           <p>{t(d.intro)}</p>
         </div>
         <div className="project-grid">
-          <div className="project-card">
-            <div className="project-tag">{t(d.cloudResumeTag)}</div>
-            <h3>{t(d.cloudResumeTitle)}</h3>
-            <p>{t(d.cloudResumeDesc)}</p>
-            <a href="https://github.com/TutteOviedo/portfolio-matias-oviedo" className="project-link">
-              {t(d.cloudResumeLink)}
-            </a>
-          </div>
-          <div className="project-card">
-            <div className="project-tag">{t(d.tuteTag)}</div>
-            <h3>{t(d.tuteTitle)}</h3>
-            <p>{t(d.tuteDesc)}</p>
-            <a href="#tute" className="project-link">
-              {t(d.tuteLink)}
-            </a>
-          </div>
-          <div className="project-card">
-            <div className="project-tag">{t(d.jobfitTag)}</div>
-            <h3>{t(d.jobfitTitle)}</h3>
-            <p>{t(d.jobfitDesc)}</p>
-            <a href="https://github.com/TutteOviedo/job-fit" className="project-link">
-              {t(d.jobfitLink)}
-            </a>
-          </div>
+          {d.items.map((project) => (
+            <div className="project-card" key={project.title.es}>
+              <div className="project-tag">{t(project.tag)}</div>
+              <h3>{t(project.title)}</h3>
+              <p>{t(project.desc)}</p>
+              <div className="tag-row">
+                {project.stack.map((tech) => (
+                  <span className="tag" key={tech}>{tech}</span>
+                ))}
+              </div>
+              <div className="project-links">
+                {project.links.map((link) => (
+                  <a href={link.href} className="project-link" key={link.href}>
+                    {t(link.label)}
+                  </a>
+                ))}
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>
