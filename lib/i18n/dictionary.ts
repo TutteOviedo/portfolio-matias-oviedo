@@ -189,7 +189,7 @@ export const dictionary = {
     },
     items: [
       {
-        tag: { es: "IA · Agente en producción", en: "AI · Agent in production" },
+        tag: { es: "IA · Agente", en: "AI · Agent" },
         title: { es: "Tute", en: "Tute" },
         desc: {
           es: "Agente que responde sobre mi experiencia. El RAG y el loop de herramientas están hechos a mano, sin frameworks, sobre AWS Bedrock (Claude) y Lambda. Tiene límite de uso por visitante para controlar el costo y evals que corren contra producción.",

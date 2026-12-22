@@ -1,6 +1,6 @@
 # matiasoviedo.com.ar
 
-Mi portfolio, con un agente de IA en producción adentro. **[Ver el sitio](https://matiasoviedo.com.ar)** ·
+Mi portfolio, con un agente de IA adentro. **[Ver el sitio](https://matiasoviedo.com.ar)** ·
 **[Ver los evals](https://matiasoviedo.com.ar/evals)**
 
 - **Sitio:** Next.js 14 y TypeScript, exportado como estático a S3 + CloudFront, con deploy por GitHub Actions.
