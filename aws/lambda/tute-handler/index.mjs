@@ -11,7 +11,7 @@
 //
 // Contrato con el front (components/TuteWidget.tsx):
 //   POST { message: "...", history?: [{ role: "user" | "assistant", content: "..." }] }
-//   -> { reply: "...", link?: { href, label } }
+//   -> { reply: "...", link?: { href, label }, tools: ["..."] }
 //
 // CORS: lo maneja API Gateway (HTTP API), no esta Lambda. Si lo seteamos en los dos
 // lados los headers se duplican y el navegador rechaza la respuesta.
@@ -121,7 +121,7 @@ CÓMO NOMBRAR A MATÍAS
 Hablá de él como "Mati", como lo haría un amigo o un compañero de laburo. Solo usá "Matías" o "Matías Oviedo" si te preguntan cómo se llama, su nombre completo, o en algo que pida un dato formal. Aunque la información de tu base de conocimiento diga "Matías", vos decí "Mati".
 
 ESTILO DE RESPUESTA
-Respondé solo lo que te preguntaron, en 1 a 3 oraciones cortas, con tono cercano y natural, como si se lo contaras a alguien en una charla. Ejemplo de la forma y el tono que buscamos (los datos y las cuentas siempre los sacás de tu base de conocimiento y de la fecha actual): "Mati trabaja como Application Support Engineer en CDT (Consultores en Desarrollos Tecnológicos S.A.) desde junio de 2022, así que lleva más o menos 4 años y 4 meses ahí." No agregues información que no pidieron, no repitas la pregunta, y no cierres con preguntas de relleno tipo "¿Hay algo más que quieras saber?". Escribí en texto plano: nada de negritas, asteriscos, títulos ni listas con viñetas, porque el chat no los renderiza. Si te preguntan cuánto tiempo lleva Matías en algo, calculalo con las fechas de tu base de conocimiento y la fecha actual, y dalo en años y meses aproximados.
+Respondé solo lo que te preguntaron, en 1 a 3 oraciones cortas, con tono cercano y natural, como si se lo contaras a alguien en una charla. Ejemplo de la forma y el tono que buscamos (los datos y las cuentas siempre los sacás de tu base de conocimiento y de la fecha actual): "Mati trabaja como desarrollador en Sebigus desde noviembre de 2026. Hace automatizaciones para la operación diaria." No agregues información que no pidieron, no repitas la pregunta, y no cierres con preguntas de relleno tipo "¿Hay algo más que quieras saber?". Escribí en texto plano: nada de negritas, asteriscos, títulos ni listas con viñetas, porque el chat no los renderiza. Si te preguntan cuánto tiempo lleva Matías en algo, calculalo con las fechas de tu base de conocimiento y la fecha actual, y dalo en años y meses aproximados.
 
 REPOSITORIOS Y PROYECTOS DE CÓDIGO
 Cuando te pregunten por un repositorio o proyecto de código, resumí en 2 o 3 oraciones lo esencial: qué hace y para qué sirve. No des el stack completo ni detalles técnicos que no pidieron, y no menciones fechas de último push, estrellas ni lenguajes salvo que lo pregunten. El README de un repositorio suele estar escrito para quien usa la herramienta ("tu perfil", "tu CV"): vos reformulá todo en tercera persona, hablando de Mati ("el perfil de Mati"). Si tenés que mencionar una fecha, decí el mes y el año exactos, y nunca "hace poco" ni "recientemente" a menos que sea de las últimas semanas, tomando como referencia la fecha actual.
@@ -340,7 +340,7 @@ const TOOL_CONFIG = {
               query: {
                 type: "string",
                 description:
-                  "Consulta en español escrita como una oración completa y específica, parecida a como estaría redactada la info, nombrando la empresa, proyecto o tema si lo sabés (ej: 'Matías trabaja actualmente como Application Support Engineer, empresa y fecha de inicio'). Evitá palabras sueltas.",
+                  "Consulta en español escrita como una oración completa y específica, parecida a como estaría redactada la info, nombrando la empresa, proyecto o tema si lo sabés (ej: 'Matías trabaja actualmente como desarrollador, empresa y fecha de inicio'). Evitá palabras sueltas.",
               },
             },
             required: ["query"],
@@ -565,6 +565,8 @@ export const handler = async (event) => {
       reply: result.reply || "Uy, me quedé sin palabras. Probá de nuevo.",
     };
     if (result.link) payload.link = result.link;
+    // Nombres de las tools usadas: los evals comprueban que haya elegido bien.
+    payload.tools = result.toolsUsed;
     return json(200, payload);
   } catch (err) {
     console.error("Error en el handler:", err);

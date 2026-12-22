@@ -1,12 +1,35 @@
-# Portfolio de Matías Oviedo - proyecto Next.js
+# matiasoviedo.com.ar
 
-Portfolio en Next.js (App Router + TypeScript), migrado desde un prototipo
-estático en HTML. Se exporta como sitio 100% estático (`output: 'export'` ->
-carpeta `/out`) y se hostea en AWS (S3 + CloudFront + Route53). El chat de
-"Tute" está en producción en matiasoviedo.com.ar, con un backend serverless
-aparte: API Gateway (HTTP API) + Lambda + Bedrock (Claude Haiku 4.5), con la
-base de conocimiento en S3 y el rate limit en DynamoDB. Ver `aws-roadmap.md`
-para el detalle de infraestructura.
+Mi portfolio, con un agente de IA en producción adentro. **[Ver el sitio](https://matiasoviedo.com.ar)** ·
+**[Ver los evals](https://matiasoviedo.com.ar/evals)**
+
+- **Sitio:** Next.js 14 y TypeScript, exportado como estático a S3 + CloudFront, con deploy por GitHub Actions.
+- **Tute, el agente:** API Gateway + Lambda + AWS Bedrock (Claude Haiku 4.5), sin frameworks de agentes.
+- **Evals:** casos con reglas determinísticas que corren contra producción. La página publica las respuestas
+  reales, también las que fallan.
+
+## Decisiones
+
+| Decisión | Por qué |
+| --- | --- |
+| RAG a mano, con embeddings de Titan y similitud coseno en memoria | La base entra en un JSON en S3: una base vectorial sumaría costo sin mejorar nada. |
+| El rate limit corre antes que el modelo | Un visitante que se pasa no gasta tokens. Son 20 mensajes por hora por IP, guardada como hash. |
+| Tope de rondas de herramientas y de tokens | Corta loops y acota el costo de cada mensaje. |
+| Los resultados de las tools se tratan como datos | El README de un repo no puede darle instrucciones al agente. |
+| Evals determinísticos | Se pueden repetir y explicar. No miden calidad de redacción. |
+
+La infraestructura está en [`aws-roadmap.md`](aws-roadmap.md) y el agente en
+[`aws/lambda/tute-handler`](aws/lambda/tute-handler/index.mjs).
+
+## Evals
+
+```bash
+npm run evals
+```
+
+Corre `evals/cases.json` contra la API de `.env.production` y guarda `evals/results.json`, que es lo que
+muestra `/evals`. Hace pausas entre casos y tarda unos 4 minutos. Si la API devuelve un error, corta sin
+guardar.
 
 ## Páginas
 
@@ -22,9 +45,8 @@ El sitio tiene tres páginas más la 404:
   que le pega a la API del Cloud Resume Challenge y un botón de descarga del CV
   en PDF.
 - **`/evals`** - panel de testing de Tute: qué casos de prueba le corro y
-  cuáles pasan. No está en el nav; se llega desde la tarjeta "Cómo está hecho
-  Tute" de la sección "Conocé a Tute", o desde los links que Tute deja en el
-  chat. Hoy los casos son data de ejemplo, hardcodeada.
+  cuáles pasan, leído de `evals/results.json`. Se llega desde "Conocé a Tute",
+  desde Proyectos o desde los links que Tute deja en el chat.
 - **404** (`app/not-found.tsx`) - página propia, sin Header/Footer y sin el
   widget de Tute.
 
@@ -58,13 +80,10 @@ recargar la página.
 - **Fallback:** `translate()` devuelve el `en` solo si existe y no está vacío;
   si no, devuelve el `es`. Una clave sin traducir no rompe nada.
 
-### `/evals` y `/curriculum` no están traducidas
+### Evals
 
-Su texto vive hardcodeado en español en los componentes y no pasa por el
-diccionario. `/evals` en particular va a cambiar de contenido, así que se deja
-así por ahora: en modo EN se ve en español (por el fallback), y cuando el
-contenido se estabilice se van moviendo las claves al diccionario de a poco
-(cada clave sin `en` sigue cayendo al `es`).
+Los textos de `/evals` se traducen; las preguntas y respuestas quedan en
+español porque son la transcripción real.
 
 ### Agregar una clave nueva
 
@@ -126,30 +145,6 @@ Para revisar el estático a mano: `npm run build` y mirás `/out`.
 El workflow solo despliega el sitio estático. La Lambda de Tute se despliega
 aparte (ver `aws-roadmap.md`).
 
-### robots.txt
-
-El sitio ya es público (se sacó el Basic Auth que tenía mientras se integraba
-el backend de Tute), pero `public/robots.txt` sigue bloqueando toda la
-indexación (`Disallow: /`). Hay que actualizarlo: permitir `/` y decidir qué
-hacer con `/evals`.
-
-## Qué falta completar
-
-Buscá `ACA REEMPLAZAR` en el código. Lo que sigue pendiente hoy:
-
-- **`components/EvalsContent.tsx`** - los casos de `/evals` siguen siendo data
-  de ejemplo a mano; hay que reemplazarlos por corridas reales de evals.
-- **`public/robots.txt`** - aflojar las reglas ahora que el sitio es público
-  (ver arriba).
-- **`.env.local.example`** - el comentario todavía habla de "una vez que
-  despliegues el Lambda"; la URL real ya está en `.env.production`.
-
-Respecto de versiones anteriores del README, ya quedaron resueltos: el mail y
-los links de LinkedIn y GitHub del footer, los links de GitHub de Proyectos
-(Cloud Resume Challenge y JobFit), el link "Ver en GitHub" de `/evals`, y
-sobre todo la Lambda de Tute, que dejó de ser un esqueleto y es el código que
-corre en producción.
-
 ## Stack
 
 Next.js 14.2 (App Router) - React 18.3 - TypeScript 5.5 - `lucide-react`
@@ -171,7 +166,7 @@ app/
     page.tsx              /curriculum -> <CvPage />
     curriculum.css        estilos del CV, scopeados a .cv-page (solo tipografía/espaciado)
   evals/
-    page.tsx              /evals -> Header + panel de evals (data hardcodeada) + Footer
+    page.tsx              /evals -> Header + panel de evals + Footer
 
 components/
   HomeClient.tsx          compone las secciones del home
@@ -184,7 +179,7 @@ components/
   TuteWidget.tsx          widget flotante + panel de chat (autocontenido)
   curriculum/
     CvPage - CvHeader - CvFooter
-    Experience - Certifications - Education
+    Experience - Education
     SkillsSidebar - ProjectsSidebar
     VisitCounter          le pega a la API de visitas del Cloud Resume Challenge
 
@@ -196,8 +191,7 @@ lib/
 
 public/
   og-image.png
-  robots.txt              todavía bloquea toda la indexación; falta aflojar las reglas
-                          ahora que el sitio es público
+  robots.txt              permite la indexación
   tute/                   avatar de Tute (idle/talking/thinking, head/full)
   curriculum/             cv-matias-oviedo.pdf
 

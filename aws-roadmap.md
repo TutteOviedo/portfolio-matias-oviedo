@@ -110,7 +110,7 @@ tráfico bajo/medio el costo es mínimo o nulo (dentro del free tier).
      `get_github_repo_info` (API de GitHub, owner fijo `TutteOviedo`) y
      `redirigir_a_evals` (devuelve el link a `/evals`);
    - ejecuta las tools que pida Claude (hasta 4 rondas) y devuelve
-     `{ reply, link? }` al front.
+     `{ reply, link?, tools }` al front.
    Solo usa los módulos `@aws-sdk/*` que ya vienen en el runtime de Lambda,
    así que no lleva dependencias ni hace falta empaquetar nada.
 3. **Rol de IAM de la Lambda:** permisos mínimos para lo que usa el código -
@@ -159,8 +159,7 @@ sorpresas en la factura.
 ## Fase 4 - Observabilidad
 
 **Por qué:** para poder ver qué le preguntan a Tute, si está fallando, y de
-paso tener contenido real para la página `/evals` (hoy sus casos todavía son
-de ejemplo).
+paso tener ideas de casos nuevos para `/evals`.
 
 1. **CloudWatch Logs** de la Lambda - vienen activados por default, no hay
    que configurar nada extra. La Lambda loguea en JSON tres eventos:
