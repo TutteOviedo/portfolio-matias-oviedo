@@ -295,11 +295,12 @@ export const dictionary = {
           company: { es: "Sebigus", en: "Sebigus" },
           period: { es: "Nov 2026 - Presente", en: "Nov 2026 - Present" },
           desc: {
-            es: "Desarrollo automatizaciones para la operación diaria de la empresa. Programo con agentes de IA y sigo cada cambio desde el relevamiento hasta las pruebas.",
-            en: "I build automations for the company's day-to-day operations. I code with AI agents and follow each change from requirements through testing.",
+            es: "Desarrollo automatizaciones para la operación diaria de la empresa con Python y JavaScript. Programo con agentes de IA: defino el problema, reviso el código, lo pruebo en testing y analizo los logs.",
+            en: "I build automations for the company's day-to-day operations with Python and JavaScript. I code with AI agents: I define the problem, review the code, test it in a testing environment and analyze the logs.",
           },
           tags: [
-            { es: "Desarrollo", en: "Development" },
+            { es: "Python", en: "Python" },
+            { es: "JavaScript", en: "JavaScript" },
             { es: "Automatización", en: "Automation" },
             { es: "Agentes de IA", en: "AI agents" },
           ],
@@ -434,7 +435,10 @@ export const dictionary = {
       methodologiesLabel: { es: "Metodologías", en: "Methodologies" },
       items: [
         { es: "Python", en: "Python" },
-        { es: "TypeScript / JavaScript", en: "TypeScript / JavaScript" },
+        { es: "JavaScript", en: "JavaScript" },
+        { es: "TypeScript", en: "TypeScript" },
+        { es: "Node.js", en: "Node.js" },
+        { es: "React", en: "React" },
         { es: "SQL", en: "SQL" },
         { es: "FastAPI", en: "FastAPI" },
         { es: "Next.js", en: "Next.js" },
@@ -444,6 +448,9 @@ export const dictionary = {
         { es: "Evals", en: "Evals" },
         { es: "AWS serverless", en: "AWS serverless" },
         { es: "GitHub Actions", en: "GitHub Actions" },
+        { es: "Git", en: "Git" },
+        { es: "Pandas", en: "Pandas" },
+        { es: "scikit-learn", en: "scikit-learn" },
         { es: "Postman", en: "Postman" },
       ],
       languages: [
