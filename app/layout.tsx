@@ -3,9 +3,9 @@ import "./globals.css";
 import { TuteProvider } from "@/components/TuteProvider";
 import { LanguageProvider } from "@/components/LanguageProvider";
 
-const TITLE = "Matías Oviedo - Soporte, Programación & IA";
+const TITLE = "Matías Oviedo - Desarrollador · Software & agentes de IA";
 const DESCRIPTION =
-  "Soporte de aplicaciones con 6 años de experiencia, ahora orientado a IA, agentes y AWS.";
+  "Desarrollador de software y agentes de IA con Python, TypeScript y AWS. Proyectos en producción, código abierto y evals reales.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://matiasoviedo.com.ar"),

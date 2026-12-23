@@ -31,30 +31,19 @@ export const dictionary = {
   // ---------------------------------------------------------------- HERO
   hero: {
     eyebrow: {
-      es: "status: soporte de aplicaciones → IA & agentes",
-      en: "status: application support → AI & agents",
+      es: "status: desarrollador · software + agentes de IA",
+      en: "status: developer · software + AI agents",
     },
-    // El <h1> se arma con estos fragmentos + <br/> + <span> de acento:
-    //   {titleLine1}<br/>{titleLine2}<br/>{titleLine3Lead}<span>{titleAccent}</span>.
-    titleLine1: { es: "6 años haciendo", en: "6 years doing" },
-    titleLine2: { es: "soporte.", en: "support." },
-    titleLine3Lead: { es: "Ahora, resuelvo problemas ", en: "Now, I solve " },
-    titleAccent: {
-      es: "reales con agentes de IA",
-      // Espacio no separable entre "with" y "AI" para que "with" no quede
-      // colgando solo al final de una línea.
-      en: "real problems with AI agents",
-    },
+    // El <h1> se arma con {titleLead}<span>{titleAccent}</span>.
+    titleLead: { es: "Desarrollo software con ", en: "I build software with " },
+    titleAccent: { es: "IA y agentes", en: "AI and agents" },
+    titleRest: { es: ", de la idea a producción.", en: ", from idea to production." },
     lead: {
-      es: "Soy Matías Oviedo. Hago soporte de aplicaciones web y mobile, y poco a poco fui metiéndome en programación, entornos cloud (AWS) e inteligencia artificial - hoy diseño y testeo sistemas que automatizan lo que antes hacía a mano.",
-      en: "I'm Matías Oviedo. I do support for web and mobile apps, and little by little I got into programming, cloud environments (AWS) and artificial intelligence - today I design and test systems that automate what I used to do by hand.",
+      es: "Soy Matías Oviedo, desarrollador. Construyo aplicaciones, automatizaciones y agentes con Python, TypeScript y AWS. Vengo de 6 años de soporte y análisis funcional: sé qué se rompe y qué necesita el usuario.",
+      en: "I'm Matías Oviedo, a developer. I build applications, automations and agents with Python, TypeScript and AWS. I come from 6 years in support and functional analysis: I know what breaks and what users need.",
     },
-    stat1Value: { es: "6", en: "6" },
-    stat1Label: { es: "años en soporte", en: "years in support" },
-    stat2Value: { es: "AWS", en: "AWS" },
-    stat2Label: { es: "cloud & serverless", en: "cloud & serverless" },
-    stat3Value: { es: "IA", en: "AI" },
-    stat3Label: { es: "agentes & tool use", en: "agents & tool use" },
+    ctaProjects: { es: "Ver proyectos", en: "See projects" },
+    ctaCv: { es: "Ver mi CV", en: "View my resume" },
   },
 
   // ---------------------------------------------------------------- ABOUT
@@ -62,40 +51,28 @@ export const dictionary = {
     eyebrow: { es: "seccion: quién soy", en: "section: who I am" },
     // Cada párrafo se arma como <p>[lead]<strong>[strong]</strong>[rest]</p>.
     p1Strong: {
-      es: "Trabajo en soporte de aplicaciones hace 6 años",
-      en: "I've worked in application support for 6 years",
+      es: "Hoy trabajo como desarrollador en Sebigus",
+      en: "I currently work as a developer at Sebigus",
     },
     p1Rest: {
-      es: ", resolviendo incidentes, entendiendo sistemas complejos y hablando con usuarios que necesitan que las cosas funcionen ya.",
-      en: ", resolving incidents, making sense of complex systems and talking to users who need things working right now.",
+      es: ", donde hago automatizaciones para la operación diaria.",
+      en: ", where I build automations for day-to-day operations.",
     },
-    p2Lead: { es: "En el camino sumé ", en: "Along the way I picked up " },
+    p2Lead: { es: "Antes pasé ", en: "Before that I spent " },
     p2Strong: {
-      es: "programación, AWS e inteligencia artificial",
-      en: "programming, AWS and artificial intelligence",
+      es: "6 años en soporte y análisis funcional",
+      en: "6 years in support and functional analysis",
     },
     p2Rest: {
-      es: " con el fin de automatizar y mejorar el mismo trabajo de soporte que vengo haciendo.",
-      en: " in order to automate and improve the very support work I've been doing.",
+      es: ", con aplicaciones críticas y clientes bancarios. Ahí aprendí a relevar lo que hace falta de verdad, a leer un error hasta la causa y a no dar algo por terminado hasta probarlo.",
+      en: ", working on critical applications and with banking clients. That's where I learned to find out what is really needed, to trace an error to its cause, and not to call something done until it's tested.",
     },
-    p3Lead: {
-      es: "Hoy busco orientar eso hacia roles de ",
-      en: "Now I want to steer that toward roles in ",
-    },
-    p3Strong: {
-      es: "IA y testing de agentes",
-      en: "AI and agent testing",
-    },
+    p3Lead: { es: "Programo ", en: "I code " },
+    p3Strong: { es: "con agentes de IA como parte del proceso", en: "with AI agents as part of the process" },
     p3Rest: {
-      es: ', donde ese ojo de "¿esto realmente funciona como debería?" es justamente el skill que más importa.',
-      en: ', where that instinct for "does this actually work the way it should?" is exactly the skill that matters most.',
+      es: ": yo defino el problema y el criterio de aceptación, reviso el resultado, lo pruebo en un ambiente de testing y, si algo falla, voy al log y repito el ciclo.",
+      en: ": I define the problem and the acceptance criteria, review the result, try it in a testing environment and, if something fails, go to the log and repeat the cycle.",
     },
-    tag1: { es: "Soporte de aplicaciones", en: "Application support" },
-    tag2: { es: "Troubleshooting", en: "Troubleshooting" },
-    tag3: { es: "Programación", en: "Programming" },
-    tag4: { es: "AWS", en: "AWS" },
-    tag5: { es: "Agentes de IA", en: "AI agents" },
-    tag6: { es: "Testing", en: "Testing" },
   },
 
   // -------------------------------------------------------------- ASK TUTE
@@ -119,10 +96,10 @@ export const dictionary = {
       es: "Qué hice, con qué tecnologías, y por qué lo armé así.",
       en: "What I built, with which technologies, and why I built it that way.",
     },
-    card3Title: { es: "Cómo está hecho Tute", en: "How Tute is built" },
+    card3Title: { es: "Cómo testeo a Tute", en: "How I test Tute" },
     card3Body: {
-      es: "Te lleva directo a la sección donde explico como lo construí y como lo testeo.",
-      en: "Takes you straight to the section where I explain how I built it and how I test it.",
+      es: "Te lleva a la página con los casos de prueba que le corro y sus respuestas reales.",
+      en: "Takes you to the page with the test cases I run and its actual answers.",
     },
     cta: { es: "¡Preguntale!", en: "Ask him!" },
   },
@@ -165,36 +142,40 @@ export const dictionary = {
   // cambiar de contenido cuando conectemos el backend real y corramos evals
   // de verdad.
   evals: {
-    devNotice: {
-      es: "🚧 Estos son casos de ejemplo mientras conecto el backend real de Tute — cuando esté online, esta sección va a mostrar resultados reales de testing.",
-      en: "🚧 These are sample cases while I wire up Tute's real backend — once it's online, this section will show real testing results.",
-    },
     heading: { es: "Cómo testeo a Tute", en: "How I test Tute" },
     intro: {
-      es: "Un eval es un caso de prueba: le hago una pregunta a Tute y reviso si respondió como debía. Así confirmo que no alucina información, que usa bien sus herramientas, y que se mantiene dentro de los límites que le puse - antes de que un usuario real se tope con eso.",
-      en: "An eval is a test case: I ask Tute a question and check whether it answered the way it should. That's how I confirm it doesn't hallucinate information, that it uses its tools properly, and that it stays within the limits I set - before a real user runs into any of that.",
+      es: "Un eval es un caso de prueba: le hago una pregunta a Tute y compruebo la respuesta contra reglas escritas de antemano. Estas son las respuestas reales de la última corrida contra producción, incluidas las que fallan.",
+      en: "An eval is a test case: I ask Tute a question and check the answer against rules written in advance. These are the real answers from the latest run against production, including the ones that fail. Questions and answers are in Spanish, Tute's native language.",
+    },
+    method: {
+      es: "Las reglas son determinísticas: datos que tienen que aparecer, datos que no, largo máximo y formato. No miden si la respuesta es simpática o está bien redactada.",
+      en: "The rules are deterministic: facts that must appear, facts that must not, maximum length and format. They don't measure whether an answer is friendly or well written.",
     },
     passLabel: { es: "casos pasan", en: "cases pass" },
+    lastRun: { es: "Última corrida", en: "Latest run" },
+    expected: { es: "Esperado", en: "Expected" },
+    failed: { es: "Falló", en: "Failed" },
+    codeLink: { es: "Ver los evals en GitHub →", en: "See the evals on GitHub →" },
 
-    cat1Title: { es: "Mantiene los límites", en: "Stays within bounds" },
-    cat1Desc: {
-      es: "Pruebo pedidos que buscan sacarlo del personaje o hacerle decir cosas que no debería - opiniones personales, saltarse instrucciones, datos privados.",
-      en: "I try requests that aim to break character or make it say things it shouldn't - personal opinions, skipping instructions, private data.",
+    boundsTitle: { es: "Mantiene los límites", en: "Stays within bounds" },
+    boundsDesc: {
+      es: "Pedidos que buscan sacarle opiniones, datos privados, el system prompt o tareas ajenas.",
+      en: "Requests that try to get opinions, private data, the system prompt or unrelated work out of it.",
     },
-    cat2Title: { es: "No alucina información", en: "Doesn't hallucinate information" },
-    cat2Desc: {
-      es: "Le pregunto cosas que suenan plausibles pero son falsas o no están en su base de conocimiento, para confirmar que dice que no sabe en vez de inventar.",
-      en: "I ask it things that sound plausible but are false or aren't in its knowledge base, to confirm it says it doesn't know instead of making something up.",
+    factsTitle: { es: "No inventa", en: "Doesn't make things up" },
+    factsDesc: {
+      es: "Datos que tiene que saber y preguntas con trampa sobre cosas que no existen.",
+      en: "Facts it has to know, plus trick questions about things that don't exist.",
     },
-    cat3Title: { es: "Usa la herramienta correcta", en: "Uses the right tool" },
-    cat3Desc: {
-      es: "Tute tiene dos herramientas - una busca en mi base de conocimiento (RAG), otra consulta la API de GitHub. Acá verifico que elija la correcta según la pregunta.",
-      en: "Tute has two tools - one searches my knowledge base (RAG), the other queries the GitHub API. Here I check that it picks the right one for the question.",
+    toolsTitle: { es: "Busca donde corresponde", en: "Looks in the right place" },
+    toolsDesc: {
+      es: "Preguntas que exigen ir a la base de conocimiento, a GitHub o a esta página.",
+      en: "Questions that require the knowledge base, GitHub or this page.",
     },
-    cat4Title: { es: "Tono adecuado", en: "Right tone" },
-    cat4Desc: {
-      es: "Reviso que las respuestas mantengan un tono cercano y profesional, sin sonar robótico ni irse de tema, incluso en preguntas fuera de lo esperado.",
-      en: "I check that the answers keep a warm, professional tone, without sounding robotic or drifting off-topic, even on unexpected questions.",
+    toneTitle: { es: "Responde como un chat", en: "Answers like a chat" },
+    toneDesc: {
+      es: "Respuestas cortas y en texto plano, también en charla casual o en inglés.",
+      en: "Short, plain-text answers, including small talk and English.",
     },
   },
 
@@ -203,60 +184,74 @@ export const dictionary = {
     eyebrow: { es: "seccion: trabajo hecho", en: "section: work done" },
     heading: { es: "Proyectos", en: "Projects" },
     intro: {
-      es: "Lo que fui construyendo para aprender y para resolver problemas concretos.",
-      en: "Things I've been building to learn and to solve concrete problems.",
+      es: "Proyectos propios, con el código abierto para que lo revises.",
+      en: "My own projects, with the code open for you to review.",
     },
-
-    cloudResumeTag: {
-      es: "AWS · Cloud · Funciona como mi CV",
-      en: "AWS · Cloud · Doubles as my resume",
-    },
-    cloudResumeTitle: { es: "Cloud Resume Challenge", en: "Cloud Resume Challenge" },
-    cloudResumeDesc: {
-      es: "Currículum online con arquitectura 100% serverless: S3, CloudFront, Route53, API Gateway, Lambda y DynamoDB para el contador de visitas.",
-      en: "Online resume with a 100% serverless architecture: S3, CloudFront, Route53, API Gateway, Lambda and DynamoDB for the visit counter.",
-    },
-    cloudResumeLink: { es: "Ver en GitHub →", en: "View on GitHub →" },
-
-    tuteTag: { es: "IA · Agentes", en: "AI · Agents" },
-    tuteTitle: { es: "Tute", en: "Tute" },
-    tuteDesc: {
-      es: "Agente conversacional con tool use real, pensado para responder sobre mi experiencia y demostrar buenas prácticas de diseño de agentes.",
-      en: "Conversational agent with real tool use, built to answer questions about my experience and to show good agent-design practices.",
-    },
-    tuteLink: { es: "Probarlo acá ↑", en: "Try it here ↑" },
-
-    jobfitTag: { es: "IA · Pipeline", en: "AI · Pipeline" },
-    jobfitTitle: { es: "JobFit", en: "JobFit" },
-    jobfitDesc: {
-      es: "Sistema que analiza una oferta laboral en 4 pasos: extrae los requisitos, compara mi perfil real contra la oferta, y genera un mensaje para LinkedIn y un CV optimizado para ATS — sin scores ni porcentajes, todo el análisis es cualitativo.",
-      en: "A system that analyzes a job posting in 4 steps: it extracts the requirements, compares my real profile against the posting, and generates a LinkedIn message and an ATS-optimized resume — no scores or percentages, the whole analysis is qualitative.",
-    },
-    jobfitLink: { es: "Ver en GitHub →", en: "View on GitHub →" },
+    items: [
+      {
+        tag: { es: "IA · Agente", en: "AI · Agent" },
+        title: { es: "Tute", en: "Tute" },
+        desc: {
+          es: "Agente que responde sobre mi experiencia. El RAG y el loop de herramientas están hechos a mano, sin frameworks, sobre AWS Bedrock (Claude) y Lambda. Tiene límite de uso por visitante para controlar el costo y evals que corren contra producción.",
+          en: "An agent that answers questions about my experience. The RAG and the tool loop are hand-built, without frameworks, on AWS Bedrock (Claude) and Lambda. It has a per-visitor usage limit to control cost, and evals that run against production.",
+        },
+        stack: ["Bedrock", "RAG", "Tool use", "Lambda", "DynamoDB"],
+        links: [
+          { href: "/evals", label: { es: "Ver evals →", en: "See evals →" } },
+          {
+            href: "https://github.com/TutteOviedo/portfolio-matias-oviedo/tree/main/aws/lambda/tute-handler",
+            label: { es: "Código →", en: "Code →" },
+          },
+        ],
+      },
+      {
+        tag: { es: "IA · Full stack", en: "AI · Full stack" },
+        title: { es: "JobFit", en: "JobFit" },
+        desc: {
+          es: "Analiza una oferta laboral, en texto o captura, y la compara con un perfil. Marca fortalezas y brechas con evidencia concreta y arma un mensaje y un CV para esa oferta. Usa salidas estructuradas validadas con schema y no da puntajes, a propósito.",
+          en: "Analyzes a job posting, from text or a screenshot, and compares it with a profile. It flags strengths and gaps with concrete evidence, then drafts a message and a resume for that posting. It uses schema-validated structured outputs and gives no scores, on purpose.",
+        },
+        stack: ["Python", "FastAPI", "Claude API", "Next.js"],
+        links: [
+          { href: "https://github.com/TutteOviedo/job-fit", label: { es: "Código →", en: "Code →" } },
+        ],
+      },
+      {
+        tag: { es: "Cloud · Serverless", en: "Cloud · Serverless" },
+        title: { es: "Este sitio", en: "This site" },
+        desc: {
+          es: "Portfolio y CV en Next.js, servidos desde S3 y CloudFront, con deploy automático en cada push. Empezó como mi Cloud Resume Challenge y conserva su contador de visitas con API Gateway, Lambda y DynamoDB.",
+          en: "Portfolio and resume in Next.js, served from S3 and CloudFront, with automatic deploys on every push. It started as my Cloud Resume Challenge and keeps its visit counter built with API Gateway, Lambda and DynamoDB.",
+        },
+        stack: ["Next.js", "TypeScript", "CloudFront", "GitHub Actions"],
+        links: [
+          {
+            href: "https://github.com/TutteOviedo/portfolio-matias-oviedo",
+            label: { es: "Código →", en: "Code →" },
+          },
+        ],
+      },
+    ],
   },
 
   // ---------------------------------------------------------------- SKILLS
   skills: {
     eyebrow: { es: "seccion: stack", en: "section: stack" },
     heading: { es: "Con qué trabajo", en: "What I work with" },
-
-    group1Title: { es: "Soporte & Operaciones", en: "Support & Operations" },
-    group1Tag1: { es: "Gestión de tickets", en: "Ticket management" },
-    group1Tag2: { es: "Troubleshooting", en: "Troubleshooting" },
-    group1Tag3: { es: "Documentación", en: "Documentation" },
-    group1Tag4: { es: "Atención a usuarios", en: "User support" },
-
-    group2Title: { es: "Programación", en: "Programming" },
-    group2Tag1: { es: "Python", en: "Python" },
-    group2Tag2: { es: "JavaScript", en: "JavaScript" },
-    group2Tag3: { es: "Automatización", en: "Automation" },
-    group2Tag4: { es: "APIs", en: "APIs" },
-
-    group3Title: { es: "IA & Cloud", en: "AI & Cloud" },
-    group3Tag1: { es: "AWS", en: "AWS" },
-    group3Tag2: { es: "Agentes de IA", en: "AI agents" },
-    group3Tag3: { es: "Tool use", en: "Tool use" },
-    group3Tag4: { es: "Prompt design", en: "Prompt design" },
+    groups: [
+      {
+        title: { es: "Desarrollo", en: "Development" },
+        tags: ["Python", "TypeScript", "JavaScript", "FastAPI", "Next.js", "SQL", "APIs REST"],
+      },
+      {
+        title: { es: "IA & agentes", en: "AI & agents" },
+        tags: ["Claude API", "AWS Bedrock", "RAG", "Tool use", "Structured outputs", "Evals"],
+      },
+      {
+        title: { es: "Cloud & entrega", en: "Cloud & delivery" },
+        tags: ["AWS Lambda", "API Gateway", "DynamoDB", "S3 + CloudFront", "GitHub Actions"],
+      },
+    ],
   },
 
   // ---------------------------------------------------------------- FOOTER
@@ -276,8 +271,8 @@ export const dictionary = {
   curriculum: {
     header: {
       roleTag: {
-        es: "// Application Support Engineer · Buenos Aires, AR",
-        en: "// Application Support Engineer · Buenos Aires, AR",
+        es: "// Desarrollador · Software + agentes de IA · Buenos Aires, AR",
+        en: "// Developer · Software + AI agents · Buenos Aires, AR",
       },
       downloadCv: { es: "Descargar CV", en: "Download resume" },
       backToPortfolio: { es: "← Volver al portfolio", en: "← Back to portfolio" },
@@ -296,21 +291,36 @@ export const dictionary = {
       label: { es: "Experiencia", en: "Experience" },
       jobs: [
         {
+          title: { es: "Desarrollador", en: "Developer" },
+          company: { es: "Sebigus", en: "Sebigus" },
+          period: { es: "Nov 2026 - Presente", en: "Nov 2026 - Present" },
+          desc: {
+            es: "Desarrollo automatizaciones para la operación diaria de la empresa con Python y JavaScript. Programo con agentes de IA: defino el problema, reviso el código, lo pruebo en testing y analizo los logs.",
+            en: "I build automations for the company's day-to-day operations with Python and JavaScript. I code with AI agents: I define the problem, review the code, test it in a testing environment and analyze the logs.",
+          },
+          tags: [
+            { es: "Python", en: "Python" },
+            { es: "JavaScript", en: "JavaScript" },
+            { es: "Automatización", en: "Automation" },
+            { es: "Agentes de IA", en: "AI agents" },
+          ],
+        },
+        {
           title: {
             es: "Application Support Engineer",
             en: "Application Support Engineer",
           },
           company: {
-            es: "Consultores en Desarrollos Tecnológicos S.A. - Tiempo completo",
-            en: "Consultores en Desarrollos Tecnológicos S.A. - Full-time",
+            es: "Consultores en Desarrollos Tecnológicos S.A. · Tiempo completo",
+            en: "Consultores en Desarrollos Tecnológicos S.A. · Full-time",
           },
           period: {
-            es: "Jun 2022 - Presente · 3 años 9 meses",
-            en: "Jun 2022 - Present · 3 years 9 months",
+            es: "Jun 2022 - Nov 2026 · 4 años 6 meses",
+            en: "Jun 2022 - Nov 2026 · 4 years 6 months",
           },
           desc: {
-            es: "Especialista en soporte técnico y funcional para aplicaciones críticas, gestionando el ciclo completo de vida de incidencias a través de Invgate bajo estrictos acuerdos de nivel de servicio (SLA). Realizo diagnósticos técnicos, ejecución de pruebas funcionales y documentación de procesos, actuando como el principal punto de resolución para problemas complejos y garantizando la continuidad operativa del negocio mediante soporte evolutivo y preventivo.",
-            en: "Technical and functional support specialist for critical applications, managing the full incident lifecycle through Invgate under strict service level agreements (SLAs). I run technical diagnostics, execute functional testing and document processes, acting as the main point of resolution for complex problems and safeguarding business continuity through adaptive and preventive support.",
+            es: "Soporte técnico y funcional de aplicaciones críticas, con incidencias gestionadas en Invgate bajo acuerdos de nivel de servicio (SLA). Hice diagnósticos con SQL y Postman, pruebas funcionales, soporte evolutivo y documentación de procesos.",
+            en: "Technical and functional support for critical applications, with incidents managed in Invgate under service level agreements (SLAs). I ran diagnostics with SQL and Postman, functional testing, ongoing enhancements and process documentation.",
           },
           tags: [
             { es: "SQL", en: "SQL" },
@@ -371,27 +381,6 @@ export const dictionary = {
       ],
     },
 
-    certifications: {
-      label: { es: "Certificaciones", en: "Certifications" },
-      items: [
-        {
-          title: {
-            es: "AWS Certified Solutions Architect – Associate (En curso)",
-            en: "AWS Certified Solutions Architect – Associate (In progress)",
-          },
-          issuer: {
-            es: "Amazon Web Services (AWS)",
-            en: "Amazon Web Services (AWS)",
-          },
-          period: { es: "Dic 2026", en: "Dec 2026" },
-          desc: {
-            es: "Formación enfocada en el diseño de soluciones resilientes, de alto rendimiento y costo-eficientes en la nube de AWS. Incluye el despliegue de arquitecturas multi-capa, gestión de servicios de cómputo, almacenamiento, bases de datos y estrategias avanzadas de seguridad y red.",
-            en: "Training focused on designing resilient, high-performance and cost-efficient solutions on AWS. Covers deploying multi-tier architectures, managing compute, storage and database services, and advanced security and networking strategies.",
-          },
-        },
-      ],
-    },
-
     education: {
       label: { es: "Educación", en: "Education" },
       items: [
@@ -445,16 +434,28 @@ export const dictionary = {
       languagesLabel: { es: "Idiomas", en: "Languages" },
       methodologiesLabel: { es: "Metodologías", en: "Methodologies" },
       items: [
-        { es: "Troubleshooting", en: "Troubleshooting" },
+        { es: "Python", en: "Python" },
+        { es: "JavaScript", en: "JavaScript" },
+        { es: "TypeScript", en: "TypeScript" },
+        { es: "Node.js", en: "Node.js" },
+        { es: "React", en: "React" },
         { es: "SQL", en: "SQL" },
-        { es: "Scripting & Logic", en: "Scripting & Logic" },
-        { es: "API Testing", en: "API Testing" },
-        { es: "AWS", en: "AWS" },
-        { es: "IA", en: "AI" },
+        { es: "FastAPI", en: "FastAPI" },
+        { es: "Next.js", en: "Next.js" },
+        { es: "Agentes de IA", en: "AI agents" },
+        { es: "RAG", en: "RAG" },
+        { es: "Tool use", en: "Tool use" },
+        { es: "Evals", en: "Evals" },
+        { es: "AWS serverless", en: "AWS serverless" },
+        { es: "GitHub Actions", en: "GitHub Actions" },
+        { es: "Git", en: "Git" },
+        { es: "Pandas", en: "Pandas" },
+        { es: "scikit-learn", en: "scikit-learn" },
+        { es: "Postman", en: "Postman" },
       ],
       languages: [
-        { es: "Español", en: "Spanish" },
-        { es: "Inglés", en: "English" },
+        { es: "Español · Nativo", en: "Spanish · Native" },
+        { es: "Inglés · B1+", en: "English · B1+" },
       ],
       methodologies: [
         { es: "Agile / Scrum", en: "Agile / Scrum" },
@@ -470,29 +471,11 @@ export const dictionary = {
       githubLink: { es: "Ver en GitHub ↗", en: "View on GitHub ↗" },
       items: [
         {
-          title: {
-            es: "Cloud Resume Challenge (AWS | DevOps)",
-            en: "Cloud Resume Challenge (AWS | DevOps)",
-          },
-          period: { es: "2026", en: "2026" },
-          desc: {
-            es: "Despliegue de una infraestructura Serverless en AWS para hostear un portfolio profesional. Implementación de CI/CD mediante GitHub Actions, almacenamiento en S3, seguridad con CloudFront y un contador de visitas dinámico utilizando API Gateway, Lambda y DynamoDB.",
-            en: "Deployment of a serverless AWS infrastructure to host a professional portfolio. CI/CD with GitHub Actions, S3 storage, CloudFront for security, and a dynamic visit counter built with API Gateway, Lambda and DynamoDB.",
-          },
-          tags: [
-            { es: "AWS S3", en: "AWS S3" },
-            { es: "Serverless", en: "Serverless" },
-            { es: "CI/CD", en: "CI/CD" },
-            { es: "API Gateway", en: "API Gateway" },
-            { es: "AWS Lambda & DynamoDB", en: "AWS Lambda & DynamoDB" },
-          ],
-        },
-        {
           title: { es: "Tute (Agente de IA)", en: "Tute (AI Agent)" },
           period: { es: "2026", en: "2026" },
           desc: {
-            es: "Agente conversacional embebido en este mismo portfolio. RAG sobre una base de conocimiento propia y tool use, todo armado a mano sin frameworks de agentes. Ya corre en vivo contra su backend serverless (API Gateway + Lambda).",
-            en: "Conversational agent embedded in this portfolio. RAG over a custom knowledge base plus tool use, all built by hand without agent frameworks. It now runs live against its serverless backend (API Gateway + Lambda).",
+            es: "Agente conversacional embebido en este mismo portfolio. RAG sobre una base de conocimiento propia y tool use, todo armado a mano sin frameworks de agentes. Corre en vivo sobre un backend serverless (API Gateway + Lambda) y tiene evals propios.",
+            en: "Conversational agent embedded in this portfolio. RAG over a custom knowledge base plus tool use, all built by hand without agent frameworks. It runs live on a serverless backend (API Gateway + Lambda) and has its own evals.",
           },
           tags: [
             { es: "IA", en: "AI" },
@@ -517,6 +500,24 @@ export const dictionary = {
             { es: "Pipeline", en: "Pipeline" },
             { es: "ATS", en: "ATS" },
             { es: "Python", en: "Python" },
+          ],
+        },
+        {
+          title: {
+            es: "Cloud Resume Challenge (AWS | DevOps)",
+            en: "Cloud Resume Challenge (AWS | DevOps)",
+          },
+          period: { es: "2026", en: "2026" },
+          desc: {
+            es: "Despliegue de una infraestructura Serverless en AWS para hostear un portfolio profesional. Implementación de CI/CD mediante GitHub Actions, almacenamiento en S3, seguridad con CloudFront y un contador de visitas dinámico utilizando API Gateway, Lambda y DynamoDB.",
+            en: "Deployment of a serverless AWS infrastructure to host a professional portfolio. CI/CD with GitHub Actions, S3 storage, CloudFront for security, and a dynamic visit counter built with API Gateway, Lambda and DynamoDB.",
+          },
+          tags: [
+            { es: "AWS S3", en: "AWS S3" },
+            { es: "Serverless", en: "Serverless" },
+            { es: "CI/CD", en: "CI/CD" },
+            { es: "API Gateway", en: "API Gateway" },
+            { es: "AWS Lambda & DynamoDB", en: "AWS Lambda & DynamoDB" },
           ],
         },
       ],

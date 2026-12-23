@@ -16,27 +16,14 @@ export default function Hero() {
             {t(d.eyebrow)}
           </div>
           <h1>
-            {t(d.titleLine1)}
-            <br />
-            {t(d.titleLine2)}
-            <br />
-            {t(d.titleLine3Lead)}
-            <span>{t(d.titleAccent)}</span>.
+            {t(d.titleLead)}
+            <span>{t(d.titleAccent)}</span>
+            {t(d.titleRest)}
           </h1>
           <p className="lead">{t(d.lead)}</p>
-          <div className="stat-row">
-            <div className="stat">
-              <b>{t(d.stat1Value)}</b>
-              <span>{t(d.stat1Label)}</span>
-            </div>
-            <div className="stat">
-              <b>{t(d.stat2Value)}</b>
-              <span>{t(d.stat2Label)}</span>
-            </div>
-            <div className="stat">
-              <b>{t(d.stat3Value)}</b>
-              <span>{t(d.stat3Label)}</span>
-            </div>
+          <div className="hero-cta">
+            <a href="#proyectos" className="btn btn-primary">{t(d.ctaProjects)}</a>
+            <a href="/curriculum" className="btn btn-ghost">{t(d.ctaCv)}</a>
           </div>
         </div>
         {/*

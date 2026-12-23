@@ -7,7 +7,6 @@ import { useLanguage } from "@/components/LanguageProvider";
 import { dictionary } from "@/lib/i18n/dictionary";
 import CvHeader from "./CvHeader";
 import Experience from "./Experience";
-import Certifications from "./Certifications";
 import Education from "./Education";
 import SkillsSidebar from "./SkillsSidebar";
 import ProjectsSidebar from "./ProjectsSidebar";
@@ -40,7 +39,6 @@ export default function CvPage() {
           <div className="row g-5">
             <div className="col-lg-8">
               <Experience />
-              <Certifications />
               <Education />
             </div>
             <div className="col-lg-4">

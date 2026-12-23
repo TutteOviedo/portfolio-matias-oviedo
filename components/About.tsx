@@ -30,14 +30,6 @@ export default function About() {
               <strong>{t(d.p3Strong)}</strong>
               {t(d.p3Rest)}
             </p>
-            <div className="tag-row">
-              <span className="tag">{t(d.tag1)}</span>
-              <span className="tag">{t(d.tag2)}</span>
-              <span className="tag">{t(d.tag3)}</span>
-              <span className="tag">{t(d.tag4)}</span>
-              <span className="tag">{t(d.tag5)}</span>
-              <span className="tag">{t(d.tag6)}</span>
-            </div>
           </div>
         </div>
       </div>
