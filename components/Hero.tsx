@@ -18,11 +18,10 @@ export default function Hero() {
           <h1>
             {t(d.titleLead)}
             <span>{t(d.titleAccent)}</span>
-            {t(d.titleRest)}
           </h1>
           <p className="lead">{t(d.lead)}</p>
           <div className="hero-cta">
-            <a href="#proyectos" className="btn btn-primary">{t(d.ctaProjects)}</a>
+            <a href="#tute" className="btn btn-primary">{t(d.ctaTute)}</a>
             <a href="/curriculum" className="btn btn-ghost">{t(d.ctaCv)}</a>
           </div>
         </div>
