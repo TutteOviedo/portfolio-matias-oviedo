@@ -9,29 +9,24 @@ export default function About() {
 
   return (
     <section id="sobre-mi">
-      <div className="wrap">
-        <div className="logline">
-          <span className="dot idle"></span>
-          {t(d.eyebrow)}
-        </div>
-        <div className="about-content">
-          <div className="about-text">
-            <p>
-              <strong>{t(d.p1Strong)}</strong>
-              {t(d.p1Rest)}
-            </p>
-            <p>
-              {t(d.p2Lead)}
-              <strong>{t(d.p2Strong)}</strong>
-              {t(d.p2Rest)}
-            </p>
-            <p>
-              {t(d.p3Lead)}
-              <strong>{t(d.p3Strong)}</strong>
-              {t(d.p3Rest)}
-            </p>
+      <div className="wrap about-grid">
+        <div>
+          <div className="logline">
+            <span className="dot idle"></span>
+            {t(d.eyebrow)}
           </div>
+          <h2>{t(d.heading)}</h2>
+          <p className="about-summary">{t(d.summary)}</p>
+          <p className="about-work">{t(d.work)}</p>
         </div>
+        <dl className="about-facts">
+          {d.facts.map((fact) => (
+            <div key={fact.label.es}>
+              <dt>{t(fact.label)}</dt>
+              <dd>{t(fact.value)}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );

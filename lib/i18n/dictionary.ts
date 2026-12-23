@@ -13,6 +13,14 @@ export type Lang = "es" | "en";
 
 export type Entry = { es: string; en?: string };
 
+export type Project = {
+  tag: Entry;
+  title: Entry;
+  desc: Entry;
+  stack: string[];
+  links: { href: string; label: Entry }[];
+};
+
 export function translate(entry: Entry, lang: Lang): string {
   if (lang === "en" && entry.en != null && entry.en !== "") return entry.en;
   return entry.es;
@@ -31,48 +39,50 @@ export const dictionary = {
   // ---------------------------------------------------------------- HERO
   hero: {
     eyebrow: {
-      es: "status: desarrollador · software + agentes de IA",
-      en: "status: developer · software + AI agents",
+      es: "status: frontend · backend · cloud",
+      en: "status: frontend · backend · cloud",
     },
     // El <h1> se arma con {titleLead}<span>{titleAccent}</span>.
-    titleLead: { es: "Desarrollo software con ", en: "I build software with " },
-    titleAccent: { es: "IA y agentes", en: "AI and agents" },
-    titleRest: { es: ", de la idea a producción.", en: ", from idea to production." },
+    titleLead: { es: "Soy Matías Oviedo, ", en: "I'm Matías Oviedo, a " },
+    titleAccent: { es: "desarrollador de software", en: "software developer" },
     lead: {
-      es: "Soy Matías Oviedo, desarrollador. Construyo aplicaciones, automatizaciones y agentes con Python, TypeScript y AWS. Vengo de 6 años de soporte y análisis funcional: sé qué se rompe y qué necesita el usuario.",
-      en: "I'm Matías Oviedo, a developer. I build applications, automations and agents with Python, TypeScript and AWS. I come from 6 years in support and functional analysis: I know what breaks and what users need.",
+      es: "Hago aplicaciones web, APIs y automatizaciones con Python, TypeScript y AWS.",
+      en: "I make web applications, APIs and automations with Python, TypeScript and AWS.",
     },
-    ctaProjects: { es: "Ver proyectos", en: "See projects" },
+    ctaTute: { es: "Conocé a Tute", en: "Meet Tute" },
     ctaCv: { es: "Ver mi CV", en: "View my resume" },
   },
 
   // ---------------------------------------------------------------- ABOUT
   about: {
-    eyebrow: { es: "seccion: quién soy", en: "section: who I am" },
-    // Cada párrafo se arma como <p>[lead]<strong>[strong]</strong>[rest]</p>.
-    p1Strong: {
-      es: "Hoy trabajo como desarrollador en Sebigus",
-      en: "I currently work as a developer at Sebigus",
+    eyebrow: { es: "seccion: sobre mí", en: "section: about" },
+    heading: { es: "Quién soy", en: "Who I am" },
+    summary: {
+      es: "Trabajo como desarrollador de software.",
+      en: "I work as a software developer.",
     },
-    p1Rest: {
-      es: ", donde hago automatizaciones para la operación diaria.",
-      en: ", where I build automations for day-to-day operations.",
+    work: {
+      es: "Programo módulos para Odoo, un ERP, y automatizo procesos internos de la empresa.",
+      en: "I write modules for Odoo, an ERP, and automate the company's internal processes.",
     },
-    p2Lead: { es: "Antes pasé ", en: "Before that I spent " },
-    p2Strong: {
-      es: "6 años en soporte y análisis funcional",
-      en: "6 years in support and functional analysis",
-    },
-    p2Rest: {
-      es: ", con aplicaciones críticas y clientes bancarios. Ahí aprendí a relevar lo que hace falta de verdad, a leer un error hasta la causa y a no dar algo por terminado hasta probarlo.",
-      en: ", working on critical applications and with banking clients. That's where I learned to find out what is really needed, to trace an error to its cause, and not to call something done until it's tested.",
-    },
-    p3Lead: { es: "Programo ", en: "I code " },
-    p3Strong: { es: "con agentes de IA como parte del proceso", en: "with AI agents as part of the process" },
-    p3Rest: {
-      es: ": yo defino el problema y el criterio de aceptación, reviso el resultado, lo pruebo en un ambiente de testing y, si algo falla, voy al log y repito el ciclo.",
-      en: ": I define the problem and the acceptance criteria, review the result, try it in a testing environment and, if something fails, go to the log and repeat the cycle.",
-    },
+    facts: [
+      {
+        label: { es: "Tecnologías", en: "Technologies" },
+        value: { es: "Python, JavaScript, SQL y Odoo", en: "Python, JavaScript, SQL and Odoo" },
+      },
+      {
+        label: { es: "Proyecto propio", en: "Own project" },
+        value: { es: "Tute, el asistente de este sitio", en: "Tute, this site's assistant" },
+      },
+      {
+        label: { es: "Ubicación", en: "Location" },
+        value: { es: "Buenos Aires, Argentina", en: "Buenos Aires, Argentina" },
+      },
+      {
+        label: { es: "Idiomas", en: "Languages" },
+        value: { es: "Español nativo, inglés B1+", en: "Native Spanish, English B1+" },
+      },
+    ],
   },
 
   // -------------------------------------------------------------- ASK TUTE
@@ -80,28 +90,86 @@ export const dictionary = {
     eyebrow: { es: "tute.status: online", en: "tute.status: online" },
     heading: { es: "Conocé a Tute", en: "Meet Tute" },
     intro: {
-      es: "Es mi agente de IA. Me conoce bastante y te puede contar lo que quieras saber de mí. Preguntale sobre:",
-      en: "He's my AI agent. He knows me pretty well and can tell you whatever you want to know about me. Ask him about:",
-    },
-    card1Title: {
-      es: "Info profesional o personal",
-      en: "Professional or personal info",
-    },
-    card1Body: {
-      es: "Mi experiencia laboral, mi stack, o cosas más generales sobre mí.",
-      en: "My work experience, my stack, or more general things about me.",
-    },
-    card2Title: { es: "Detalles de mis proyectos", en: "Details about my projects" },
-    card2Body: {
-      es: "Qué hice, con qué tecnologías, y por qué lo armé así.",
-      en: "What I built, with which technologies, and why I built it that way.",
-    },
-    card3Title: { es: "Cómo testeo a Tute", en: "How I test Tute" },
-    card3Body: {
-      es: "Te lleva a la página con los casos de prueba que le corro y sus respuestas reales.",
-      en: "Takes you to the page with the test cases I run and its actual answers.",
+      es: "Es mi agente de IA y sabe bastante de mí. Escribile, o mirá acá abajo qué pasa con tu pregunta.",
+      en: "He's my AI agent and he knows me pretty well. Write to him, or see below what happens to your question.",
     },
     cta: { es: "¡Preguntale!", en: "Ask him!" },
+    evalsLink: { es: "Cómo lo testeo", en: "How I test him" },
+    codeLink: { es: "Ver el código →", en: "See the code →" },
+  },
+
+  // ------------------------------------------------------------- TUTE FLOW
+  // Recorrido de una pregunta por dentro de Tute (components/TuteFlow.tsx).
+  // El orden de los pasos tiene que coincidir con STEP_NODES.
+  tuteFlow: {
+    sceneLabel: {
+      es: "Esquema de Tute: el chat entra por API Gateway a una Lambda, que se conecta con DynamoDB, Claude, Titan, S3 y GitHub.",
+      en: "Diagram of Tute: the chat goes through API Gateway to a Lambda, which connects to DynamoDB, Claude, Titan, S3 and GitHub.",
+    },
+    steps: [
+      {
+        title: { es: "Tu pregunta", en: "Your question" },
+        body: {
+          es: "Sale del chat y entra por API Gateway.",
+          en: "It leaves the chat and enters through API Gateway.",
+        },
+      },
+      {
+        title: { es: "Control de uso", en: "Usage check" },
+        body: {
+          es: "La Lambda cuenta tus mensajes en DynamoDB: hasta 20 por hora.",
+          en: "The Lambda counts your messages in DynamoDB: up to 20 per hour.",
+        },
+      },
+      {
+        title: { es: "Claude decide", en: "Claude decides" },
+        body: {
+          es: "Contesta directo o le pide a la Lambda que use una herramienta.",
+          en: "It answers directly or asks the Lambda to use a tool.",
+        },
+      },
+      {
+        title: { es: "Busca por significado", en: "Search by meaning" },
+        body: {
+          es: "La Lambda convierte la búsqueda en un vector con Titan.",
+          en: "The Lambda turns the search into a vector with Titan.",
+        },
+      },
+      {
+        title: { es: "Encuentra los textos", en: "Find the texts" },
+        body: {
+          es: "Compara ese vector con mi información, guardada en S3.",
+          en: "It compares that vector with my information, stored in S3.",
+        },
+      },
+      {
+        title: { es: "O consulta GitHub", en: "Or check GitHub" },
+        body: {
+          es: "Si preguntás por mis repos, la Lambda trae los datos de ahí.",
+          en: "If you ask about my repos, the Lambda gets the data from there.",
+        },
+      },
+      {
+        title: { es: "Claude redacta", en: "Claude writes" },
+        body: {
+          es: "Recibe lo que encontró la Lambda y escribe la respuesta.",
+          en: "It receives what the Lambda found and writes the answer.",
+        },
+      },
+      {
+        title: { es: "La respuesta", en: "The answer" },
+        body: {
+          es: "Vuelve al chat por el mismo camino.",
+          en: "It returns to the chat the same way.",
+        },
+      },
+    ],
+  },
+
+  // ---------------------------------------------------------------- MOTION
+  motion: {
+    pause: { es: "Pausar", en: "Pause" },
+    play: { es: "Reproducir", en: "Play" },
   },
 
   // ------------------------------------------------------------------ TUTE
@@ -180,76 +248,177 @@ export const dictionary = {
   },
 
   // -------------------------------------------------------------- PROJECTS
+  // Tute tiene su propia sección más arriba. Para sumar un proyecto, agregalo
+  // en `items`: ocupa el primer lugar reservado de la grilla.
   projects: {
-    eyebrow: { es: "seccion: trabajo hecho", en: "section: work done" },
-    heading: { es: "Proyectos", en: "Projects" },
+    eyebrow: { es: "seccion: lo que sigue", en: "section: what's next" },
+    heading: { es: "Otros proyectos", en: "Other projects" },
     intro: {
-      es: "Proyectos propios, con el código abierto para que lo revises.",
-      en: "My own projects, with the code open for you to review.",
+      es: "Tute es el primero. Los próximos van a ir apareciendo acá.",
+      en: "Tute is the first one. The next ones will show up here.",
     },
-    items: [
-      {
-        tag: { es: "IA · Agente", en: "AI · Agent" },
-        title: { es: "Tute", en: "Tute" },
-        desc: {
-          es: "Agente que responde sobre mi experiencia. El RAG y el loop de herramientas están hechos a mano, sin frameworks, sobre AWS Bedrock (Claude) y Lambda. Tiene límite de uso por visitante para controlar el costo y evals que corren contra producción.",
-          en: "An agent that answers questions about my experience. The RAG and the tool loop are hand-built, without frameworks, on AWS Bedrock (Claude) and Lambda. It has a per-visitor usage limit to control cost, and evals that run against production.",
-        },
-        stack: ["Bedrock", "RAG", "Tool use", "Lambda", "DynamoDB"],
-        links: [
-          { href: "/evals", label: { es: "Ver evals →", en: "See evals →" } },
-          {
-            href: "https://github.com/TutteOviedo/portfolio-matias-oviedo/tree/main/aws/lambda/tute-handler",
-            label: { es: "Código →", en: "Code →" },
-          },
-        ],
-      },
-      {
-        tag: { es: "IA · Full stack", en: "AI · Full stack" },
-        title: { es: "JobFit", en: "JobFit" },
-        desc: {
-          es: "Analiza una oferta laboral, en texto o captura, y la compara con un perfil. Marca fortalezas y brechas con evidencia concreta y arma un mensaje y un CV para esa oferta. Usa salidas estructuradas validadas con schema y no da puntajes, a propósito.",
-          en: "Analyzes a job posting, from text or a screenshot, and compares it with a profile. It flags strengths and gaps with concrete evidence, then drafts a message and a resume for that posting. It uses schema-validated structured outputs and gives no scores, on purpose.",
-        },
-        stack: ["Python", "FastAPI", "Claude API", "Next.js"],
-        links: [
-          { href: "https://github.com/TutteOviedo/job-fit", label: { es: "Código →", en: "Code →" } },
-        ],
-      },
-      {
-        tag: { es: "Cloud · Serverless", en: "Cloud · Serverless" },
-        title: { es: "Este sitio", en: "This site" },
-        desc: {
-          es: "Portfolio y CV en Next.js, servidos desde S3 y CloudFront, con deploy automático en cada push. Empezó como mi Cloud Resume Challenge y conserva su contador de visitas con API Gateway, Lambda y DynamoDB.",
-          en: "Portfolio and resume in Next.js, served from S3 and CloudFront, with automatic deploys on every push. It started as my Cloud Resume Challenge and keeps its visit counter built with API Gateway, Lambda and DynamoDB.",
-        },
-        stack: ["Next.js", "TypeScript", "CloudFront", "GitHub Actions"],
-        links: [
-          {
-            href: "https://github.com/TutteOviedo/portfolio-matias-oviedo",
-            label: { es: "Código →", en: "Code →" },
-          },
-        ],
-      },
-    ],
+    soon: { es: "Próximamente", en: "Coming soon" },
+    slot: { es: "Proyecto", en: "Project" },
+    items: [] as Project[],
   },
 
   // ---------------------------------------------------------------- SKILLS
+  // Cada tecla lleva para qué uso esa tecnología (components/Skills.tsx).
   skills: {
     eyebrow: { es: "seccion: stack", en: "section: stack" },
     heading: { es: "Con qué trabajo", en: "What I work with" },
+    intro: {
+      es: "Tocá una tecla y te cuento para qué la uso.",
+      en: "Press a key and I'll tell you what I use it for.",
+    },
     groups: [
       {
         title: { es: "Desarrollo", en: "Development" },
-        tags: ["Python", "TypeScript", "JavaScript", "FastAPI", "Next.js", "SQL", "APIs REST"],
+        keys: [
+          {
+            name: { es: "Python", en: "Python" },
+            use: {
+              es: "Automatizaciones para la operación diaria.",
+              en: "Automations for day-to-day operations.",
+            },
+          },
+          {
+            name: { es: "TypeScript", en: "TypeScript" },
+            use: {
+              es: "Este sitio está escrito en TypeScript.",
+              en: "This site is written in TypeScript.",
+            },
+          },
+          {
+            name: { es: "JavaScript", en: "JavaScript" },
+            use: {
+              es: "El backend de Tute, sobre Node.js.",
+              en: "Tute's backend, on Node.js.",
+            },
+          },
+          {
+            name: { es: "Odoo", en: "Odoo" },
+            use: {
+              es: "Programo módulos para este ERP.",
+              en: "I write modules for this ERP.",
+            },
+          },
+          {
+            name: { es: "FastAPI", en: "FastAPI" },
+            use: {
+              es: "APIs en Python, con sus tests.",
+              en: "APIs in Python, with their tests.",
+            },
+          },
+          {
+            name: { es: "Next.js", en: "Next.js" },
+            use: {
+              es: "Este sitio, exportado como páginas estáticas.",
+              en: "This site, exported as static pages.",
+            },
+          },
+          {
+            name: { es: "SQL", en: "SQL" },
+            use: {
+              es: "Diagnóstico de fallas en aplicaciones críticas.",
+              en: "Diagnosing failures in critical applications.",
+            },
+          },
+          {
+            name: { es: "APIs REST", en: "REST APIs" },
+            use: {
+              es: "Las construyo y las pruebo con Postman.",
+              en: "I build them and test them with Postman.",
+            },
+          },
+        ],
       },
       {
         title: { es: "IA & agentes", en: "AI & agents" },
-        tags: ["Claude API", "AWS Bedrock", "RAG", "Tool use", "Structured outputs", "Evals"],
+        keys: [
+          {
+            name: { es: "Claude API", en: "Claude API" },
+            use: {
+              es: "Para que un programa lea un texto y devuelva datos.",
+              en: "So a program can read text and return data.",
+            },
+          },
+          {
+            name: { es: "AWS Bedrock", en: "AWS Bedrock" },
+            use: {
+              es: "Ahí corre Claude, el modelo que usa Tute.",
+              en: "Where Claude runs, the model Tute uses.",
+            },
+          },
+          {
+            name: { es: "RAG", en: "RAG" },
+            use: {
+              es: "Tute busca en mi información antes de responder.",
+              en: "Tute searches my information before answering.",
+            },
+          },
+          {
+            name: { es: "Tool use", en: "Tool use" },
+            use: {
+              es: "Tute decide cuándo consultar mi información o GitHub.",
+              en: "Tute decides when to check my information or GitHub.",
+            },
+          },
+          {
+            name: { es: "Structured outputs", en: "Structured outputs" },
+            use: {
+              es: "Respuestas de la IA validadas contra un schema.",
+              en: "AI responses validated against a schema.",
+            },
+          },
+          {
+            name: { es: "Evals", en: "Evals" },
+            use: {
+              es: "Preguntas fijas para comprobar qué responde Tute.",
+              en: "Fixed questions to check what Tute answers.",
+            },
+          },
+        ],
       },
       {
         title: { es: "Cloud & entrega", en: "Cloud & delivery" },
-        tags: ["AWS Lambda", "API Gateway", "DynamoDB", "S3 + CloudFront", "GitHub Actions"],
+        keys: [
+          {
+            name: { es: "AWS Lambda", en: "AWS Lambda" },
+            use: {
+              es: "Corre el código de Tute con cada mensaje.",
+              en: "Runs Tute's code on every message.",
+            },
+          },
+          {
+            name: { es: "API Gateway", en: "API Gateway" },
+            use: {
+              es: "La entrada a Tute y al contador de visitas del CV.",
+              en: "The way in to Tute and the resume's visit counter.",
+            },
+          },
+          {
+            name: { es: "DynamoDB", en: "DynamoDB" },
+            use: {
+              es: "Lleva la cuenta de mensajes de Tute y de visitas al CV.",
+              en: "Keeps count of Tute's messages and resume visits.",
+            },
+          },
+          {
+            name: { es: "S3 + CloudFront", en: "S3 + CloudFront" },
+            use: {
+              es: "Desde ahí se sirve este sitio.",
+              en: "This site is served from there.",
+            },
+          },
+          {
+            name: { es: "GitHub Actions", en: "GitHub Actions" },
+            use: {
+              es: "Publica este sitio con cada cambio en main.",
+              en: "Publishes this site on every change to main.",
+            },
+          },
+        ],
       },
     ],
   },
